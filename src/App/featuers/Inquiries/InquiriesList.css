@@ -1,0 +1,97 @@
+/* =======================
+   כרטיס סינונים קומפקטי
+======================= */
+.filters-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 20px auto;
+  max-width: 800px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* שורה אחידה לכל השדות */
+.filters-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+
+.filters-row label {
+  font-weight: 500;
+  color: #555;
+  white-space: nowrap;
+}
+
+/* שדות קלט קטנים ומסודרים */
+.filters-card input[type="text"],
+.filters-card input[type="date"] {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  width: 50px;
+  box-sizing: border-box;
+}
+
+.filters-card input[type="checkbox"] {
+  margin-left: 2%;
+}
+
+/* כפתורים אחידים */
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-buttons button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.1s;
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.filter-buttons button.secondary {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.filter-buttons button:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+/* התאמה למובייל */
+@media (max-width: 768px) {
+  .filters-card {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .filters-row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .filters-card input[type="text"],
+  .filters-card input[type="date"] {
+    width: 20px;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
