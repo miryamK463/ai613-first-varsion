@@ -1,20 +1,12 @@
-// InquiriesList.jsx
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setCurrentInquiry } from "./inquiriesSlice";
 
-
-/**
- * רשימת פניות משודרגת עם סינון
- * מציגה: נושא + "לפני כמה זמן" + כפתור לפרטים
- * כפתור "סנן" מבצע את הסינון לפי השדות למטה
- */
-
 const timeAgo = (isoDate) => {
   if (!isoDate) return "";
   const then = new Date(isoDate);
-  const diff = Date.now() - then.getTime(); // ms
+  const diff = Date.now() - then.getTime();
   const sec = Math.floor(diff / 1000);
   const min = Math.floor(sec / 60);
   const hr = Math.floor(min / 60);
@@ -37,9 +29,20 @@ const CompactItem = ({ inquiry, onDetails }) => {
   return (
     <div className="inquiry-compact">
       <div className="inquiry-compact-main">
+
         <div className="inquiry-subject">{inquiry.subject}</div>
+
+        <div className="inquiry-status"
+          style={{
+            fontWeight: "bold",
+            color: inquiry.status === "open" ? "green" : "red",
+          }}>
+          {inquiry.status === "open" ? "פתוחה" : "סגורה"}
+        </div>
+
         <div className="inquiry-time">{timeAgo(inquiry.createdAt)}</div>
       </div>
+
       <div className="inquiry-actions">
         <button onClick={() => onDetails(inquiry)}>לפרטים</button>
       </div>
@@ -52,17 +55,13 @@ const InquiriesList = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // שדות סינון
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [searchText, setSearchText] = useState("");
   const [notHandledOnly, setNotHandledOnly] = useState(false);
 
-  // תוצאת סינון שמוצגת (מתעדכנת בלחיצה על כפתור סנן)
   const [displayList, setDisplayList] = useState(inquiries);
 
-  // מאפס להצגה ראשונית כאשר המערך משתנה (שומר לוגיקה קיימת)
-  // הערה: לא טריגר אוטומטי של סינון — משתמש לוחץ "סנן"
   useState(() => {
     setDisplayList(inquiries);
   });
@@ -70,12 +69,10 @@ const InquiriesList = () => {
   const applyFilter = () => {
     let res = [...inquiries];
 
-    // סינון לפי "לא טופלו" = status === 'open'
     if (notHandledOnly) {
       res = res.filter((i) => i.status === "open");
     }
 
-    // סינון טקסטי (מחפש בשם/נושא/הודעה)
     if (searchText && searchText.trim() !== "") {
       const q = searchText.trim().toLowerCase();
       res = res.filter((i) => {
@@ -87,19 +84,16 @@ const InquiriesList = () => {
       });
     }
 
-    // סינון מתאריך / עד תאריך
     if (fromDate) {
       const from = new Date(fromDate);
       res = res.filter((i) => new Date(i.createdAt) >= from);
     }
     if (toDate) {
-      // נעשה לכלול את כל היום (עד 23:59:59)
       const to = new Date(toDate);
       to.setHours(23, 59, 59, 999);
       res = res.filter((i) => new Date(i.createdAt) <= to);
     }
 
-    // ממיין לפי תאריך יורד (הכי חדש ראשון)
     res.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     setDisplayList(res);
